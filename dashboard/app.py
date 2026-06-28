@@ -157,13 +157,20 @@ def load_data() -> dict:
 
 # ── Check dataset exists ──────────────────────────────────────────────────────
 if not DATA_PATH.exists():
-    # Fallback: also try without the ' (1)' suffix
+    # Fallback 1: try without the ' (1)' suffix
     alt = DATA_PATH.parent / "HHS_Unaccompanied_Alien_Children_Program.csv"
     if alt.exists():
         DATA_PATH = alt
+    else:
+        # Fallback 2: try the synthetic dataset
+        synth = DATA_PATH.parent / "uac_data.csv"
+        if synth.exists():
+            DATA_PATH = synth
+
 if not DATA_PATH.exists():
-    st.error("**Dataset not found.** Please place `HHS_Unaccompanied_Alien_Children_Program (1).csv` in the `data/` folder.", icon="⚠️")
+    st.error("**Dataset not found.** Please run `python generate_data.py` to generate the synthetic dataset, or place the real HHS dataset in the `data/` folder.", icon="⚠️")
     st.stop()
+
 
 # ── Load data ─────────────────────────────────────────────────────────────────
 pipeline = load_data()

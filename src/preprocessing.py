@@ -77,8 +77,8 @@ def preprocess(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.copy()
 
-    # ── Step 2 — Parse long-format dates ──────────────────────────────────────
-    df[COL_DATE] = pd.to_datetime(df[COL_DATE], format=_DATE_FORMAT, errors="coerce")
+    # ── Step 2 — Parse dates (handles both real and synthetic formats) ────────
+    df[COL_DATE] = pd.to_datetime(df[COL_DATE], errors="coerce")
 
     # ── Step 3 — Drop unparseable dates ───────────────────────────────────────
     pre_len = len(df)
